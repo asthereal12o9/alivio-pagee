@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alivio - Health Integration</title>
+    <style>
+        :root {
+            --primary: #015151;
+            --secondary: #00A37E;
+            --text-gray: #4A5568;
+            --step-num-color: rgba(1, 81, 81, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            color: var(--text-gray); 
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER */
+        header { padding: 25px 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 900; color: var(--primary); text-decoration: none; }
+        nav ul { display: flex; list-style: none; gap: 35px; }
+        nav ul a { text-decoration: none; color: #2D3748; font-weight: 500; }
+        .btn-nav { background: var(--primary); color: white; padding: 12px 25px; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            min-height: 700px;
+            background-image: url('hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; 
+        }
+
+        .hero .container { margin-left: 10%; max-width: 500px; }
+        .hero-text { text-align: left; }
+        .hero-text h1 { font-family: 'Georgia', serif; font-size: 64px; line-height: 1.1; margin-bottom: 25px; color: var(--primary); }
+        .hero-text p { font-size: 19px; margin-bottom: 35px; color: var(--text-gray); }
+
+        .btn-main {
+            background-color: var(--primary);
+            color: white;
+            padding: 18px 45px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* HOW IT WORKS */
+        .how-it-works { padding: 120px 0; }
+        .section-header { display: flex; justify-content: flex-start; margin-bottom: 100px; gap: 60px; }
+        .section-header h2 { font-family: 'Georgia', serif; font-size: 48px; color: var(--primary); flex: 1; }
+        .section-header p { flex: 1; max-width: 400px; padding-top: 15px; color: #718096; }
+
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .step { position: relative; padding-top: 50px; }
+        .step:nth-child(2) { margin-top: 150px; }
+        .step-num { position: absolute; top: 0; left: 0; font-size: 150px; font-weight: 900; color: var(--step-num-color); z-index: -1; line-height: 1; }
+        .step h3 { font-size: 28px; color: #1A202C; margin-bottom: 15px; font-weight: 700; }
+        .step img { width: 100%; border-radius: 15px; }
+
+        /* SUCCESS STORY */
+        .success-story { background-color: var(--primary); padding: 100px 0; color: white; }
+        .story-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 80px; }
+        .story-content h2 { font-family: 'Georgia', serif; font-size: 48px; margin-bottom: 30px; }
+        .story-video { flex: 1.2; position: relative; border-radius: 20px; overflow: hidden; }
+        .story-video img { width: 100%; display: block; }
+        .play-btn { 
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+            width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); 
+            border: 2px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+
+        /* PRODUCT OVERVIEW */
+        .product-overview { padding: 120px 0; background-color: #fff; }
+        .overflow-wrapper { display: flex; justify-content: center; }
+        .overview-image { width: 100%; max-width: 1370px; height: auto; border-radius: 20px; }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--primary);
+            padding: 80px 0;
+            color: white;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        .footer-nav a:hover { opacity: 1; }
+
+        @media (max-width: 900px) {
+            .steps-grid { grid-template-columns: 1fr; }
+            .step:nth-child(2) { margin-top: 0; }
+            .section-header, .story-wrapper { flex-direction: column; text-align: center; }
+            .hero-text { text-align: center; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <nav>
+            <a href="#" class="logo">Alivio</a>
+            <ul>
+                <li><a href="#">Why Alivio</a></li>
+                <li><a href="#">Solutions</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="#">Pricing</a></li>
+            </ul>
+            <button class="btn-nav">Start Free Trial</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-text">
+                    <h1>Be aware,<br>Manage well.</h1>
+                    <p>Everyone experiences stress in different ways. Let Alivio guide you to overcome your stress.</p>
+                    <button class="btn-main">Find Your Way</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container how-it-works">
+            <div class="section-header">
+                <h2>Understand & Release the stress in 3 steps</h2>
+                <p>Alivio offers as many journals it takes, tackling different areas such as anxiety or anger.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <h3>Personalize</h3>
+                    <img src="step-1.png" alt="Step 1">
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <h3>Write & Understand</h3>
+                    <img src="step-2.jpg" alt="Step 2">
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <h3>Alivio!</h3>
+                    <img src="step-3.jpg" alt="Step 3">
+                </div>
+            </div>
+        </section>
+
+        <section class="success-story">
+            <div class="container story-wrapper">
+                <div class="story-content">
+                    <h2>Let's hear about Kayla's success story</h2>
+                    <button class="btn-main" style="background: var(--secondary);">Let's get started</button>
+                </div>
+                <div class="story-video">
+                    <img src="kayla-video.webp" alt="Video">
+                    <div class="play-btn"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-overview">
+            <div class="container overflow-wrapper">
+                <img src="product-diary.png" alt="Product Overview" class="overview-image">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-nav">
+                <span class="footer-logo">Alivio</span>
+                <a href="#">Why Alivio</a>
+                <a href="#">Solutions</a>
+                <a href="#">Community</a>
+                <a href="#">Pricing</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
